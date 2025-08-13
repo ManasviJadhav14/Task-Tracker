@@ -37,7 +37,7 @@ const singupuser = Asynchandler(async (req, res) => {
             name,
             email,
             password: hashedpassword,
-            skill: []
+            
         }
     })
 
@@ -138,7 +138,7 @@ const logoutuser = Asynchandler(async (req, res) => {
 const updateuserbyadmin = Asynchandler(async (req, res) => {
 
 
-    const { role, skill, useremail } = req.body;
+    const { role, useremail } = req.body;
 
 
     const admin = await prisma.user.findUnique({
@@ -170,8 +170,7 @@ const updateuserbyadmin = Asynchandler(async (req, res) => {
             id: user.id
         },
         data: {
-            role,
-            skill
+            role
         }
     })
 

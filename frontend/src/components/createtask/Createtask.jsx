@@ -10,7 +10,7 @@ function Createtask() {
 
   const handleCreateTask = async () => {
     if (!title || !description) {
-      toast.error('Title and Description are required');
+      toast.error('Title and description are required');
       return;
     }
 
@@ -22,16 +22,19 @@ function Createtask() {
         { withCredentials: true }
       );
 
-      if (res?.data?.status?.success) {
-        toast.success('Task created successfully!');
+      if (res.data.success) {
+        toast.success(res.data.message || 'Task created successfully');
         setTitle('');
         setDescription('');
       } else {
-        toast.error(res?.data?.status?.message || 'Failed to create task');
+        toast.error(res.data.message || 'Failed to create task');
       }
     } catch (err) {
-      console.error(err);
-      toast.error('Something went wrong');
+      if (err.response?.data?.message) {
+        toast.error(err.response.data.message);
+      } else {
+        toast.error('Server error. Please try again later.');
+      }
     } finally {
       setLoading(false);
     }
@@ -39,7 +42,7 @@ function Createtask() {
 
   return (
     <Container>
-      <h1 className='text-3xl font-bold text-center my-5 mb-16'>Create Task</h1>
+      <h1 className="text-3xl font-bold text-center my-5 mb-16">Create Task</h1>
 
       <div className="hero bg-base-200 shadow-2xl border-2 border-base-300 rounded-2xl md:w-1/2 flex justify-center items-center mx-auto p-10">
         <div className="hero-content flex-col lg:flex-col w-full">
@@ -53,6 +56,7 @@ function Createtask() {
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Fix MongoDB connection issue"
             className="input input-lg w-full"
+            disabled={loading}
           />
 
           <label htmlFor="task-description" className="label mt-4">
@@ -64,11 +68,12 @@ function Createtask() {
             onChange={(e) => setDescription(e.target.value)}
             placeholder="e.g. Check the connection string and server status"
             className="textarea textarea-lg w-full"
+            disabled={loading}
           />
         </div>
       </div>
 
-      <div className='flex justify-center items-center mt-5'>
+      <div className="flex justify-center items-center mt-5">
         <button
           onClick={handleCreateTask}
           className="btn btn-primary btn-lg"

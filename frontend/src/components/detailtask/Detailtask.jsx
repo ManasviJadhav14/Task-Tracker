@@ -1,12 +1,14 @@
+// src/pages/Detailtask.jsx
 import React, { useEffect, useState } from 'react';
-import { data, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import axios from 'axios';
-import { toast } from 'react-hot-toast';
+import { toast } from "react-hot-toast";
+import Container from "../container/Container.jsx";
 
-import Container from '../container/Container';
-import DetailSection from './DetailSection';
-import DetailHeaderRow from './DetailHeaderRow';
-import Conversation from './Conversation';
+import DetailSection from './DetailSection.jsx';
+import DetailHeaderRow from './DetailHeaderRow.jsx';
+import Conversation from './Conversation.jsx';
+
 
 function Detailtask() {
   const { id } = useParams();
@@ -16,26 +18,24 @@ function Detailtask() {
   useEffect(() => {
     const fetchTask = async () => {
       try {
-        console.log(id)
-        const response = await axios.get(`/api/task/${id}`,
-          {
-            withCredentials: true
-          }
-        );
-        const data=response.data.status.data;
-        
-        // console.log(data)
-        setTask(data);
+        console.log('Fetching task with id:', id);
+
+        // Note: adjust '/api/task/' if your backend path differs
+        const response = await axios.get(`/api/task/${id}`, {
+          withCredentials: true,
+        });
+
+        // Fix: Correct extraction of data based on backend response format
+        const data = response.data.data; 
+
         if (!data) {
           throw new Error('Task not found');
         }
 
+        setTask(data);
       } catch (error) {
-
-        console.error(error);
-
+        console.error('Error fetching task:', error);
         toast.error('Failed to load task details');
-        
       } finally {
         setLoading(false);
       }
@@ -53,15 +53,15 @@ function Detailtask() {
 
       <div className="bg-base-200 border border-base-300 rounded-md overflow-hidden mb-4">
         <DetailHeaderRow label="Title" value={task.title} />
-        <DetailHeaderRow label="Status" value={task.status} />
-        <DetailHeaderRow label="Priority" value={task.priority} />
+        <DetailHeaderRow label="Status" value={task.status || 'N/A'} />
+        <DetailHeaderRow label="Priority" value={task.priority || 'N/A'} />
         <DetailHeaderRow
           label="Due Date"
-          value={new Date(task.dueDate).toLocaleDateString()}
+          value={task.dueDate ? new Date(task.dueDate).toLocaleDateString() : 'N/A'}
         />
         <DetailHeaderRow
           label="Expertise Required"
-          value={task.expertiseReq?.join(', ') || 'N/A'}
+          value={Array.isArray(task.expertiseReq) ? task.expertiseReq.join(', ') : 'N/A'}
         />
         <DetailHeaderRow
           label="Assigned To"
@@ -81,9 +81,7 @@ function Detailtask() {
         <p className="whitespace-pre-line">{task.helpfullnote || 'No helpful note.'}</p>
       </DetailSection>
 
-      <DetailSection title="Other Info">
-        No additional information.
-      </DetailSection>
+      <DetailSection title="Other Info">No additional information.</DetailSection>
 
       <h1 className="font-bold mb-4 text-3xl text-center pt-7">Conversation</h1>
       <Conversation props={task.messagetrackid} />

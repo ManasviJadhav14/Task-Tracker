@@ -4,12 +4,7 @@ An AI-powered task management system that combines human expertise with artifici
 
 ---
 
-## 🎥 Demo Video
 
-📺 Watch the demo:  
-🔗 [YouTube Demo](https://youtu.be/rZ0g89Ha2sM?si=I-MP4ZdGclmLgvlM)
-
----
 
 ## 📌 Problem Statement
 
@@ -36,24 +31,10 @@ This application solves that problem by combining a modern task management inter
 - Signup/Login using secure JWT authentication.
 - Create new tasks with title and detailed description.
 - View "My Tasks" (Active, Completed).
-- Chat with assigned expert (if chat enabled).
-- View task status and due dates.
 
-### 🧑‍🔧 Expert
-- View assigned tasks only.
-- See "To Do" and "Completed" tabs.
-- Communicate with users via in-app messaging.
-- Enable/Disable chat (prevents unnecessary spam).
-- Mark tasks as completed.
 
-### 🧑‍💼 Admin
-- View all tasks in the system.
-- Manage overdue tasks.
-- Promote users to expert and assign skillsets.
-- Cannot view expert-user chat (for privacy).
-- Add new experts via dashboard.
 
----
+
 
 ## ⚙️ How the AI Works
 
@@ -167,14 +148,3 @@ npx inngest-cli dev --sdk-url=http://localhost:3000/api/inngest
 
 ---
 
-## 📬 Author
-
-**Siddesh**  
-📧 siddhesh112004@example.com  
-🔗 [LinkedIn](https://www.linkedin.com/in/siddesh-dhanlobhe-4594b028b/)
-
----
-
-## 📝 License
-
-This project is licensed under the **MIT License**.

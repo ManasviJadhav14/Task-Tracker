@@ -1,8 +1,9 @@
-class ApiRespoance {
-    constructor(status, data, message = "") {
-        this.status = status
-        this.data = data
-        this.message = message
-    }
+class ApiResponse {
+  constructor(statusCode, data = null, message = "") {
+    this.statusCode = statusCode;
+    this.data = data;
+    this.message = message;
+  }
 }
-export default ApiRespoance;
+
+export default ApiResponse;
